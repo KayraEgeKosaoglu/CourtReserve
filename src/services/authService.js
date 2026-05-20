@@ -1,8 +1,8 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const { jwtSecret } = require('../config/config');
+const { jwtSecret } = require('../config/env');
 const { run, get } = require('../db/database');
-const { validateRegisterInput } = require('./validation');
+const { validateRegisterInput } = require('../utils/validators');
 
 function createToken(user) {
   return jwt.sign(

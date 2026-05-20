@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const { jwtSecret } = require('../config/config');
+const { jwtSecret } = require('../config/env');
 
 function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';

@@ -1,28 +1,9 @@
 const express = require('express');
-const { registerUser, loginUser } = require('../services/authService');
+const { register, login } = require('../controllers/authController');
 
 const router = express.Router();
 
-router.post('/register', async (req, res, next) => {
-  try {
-    const result = await registerUser(req.body);
-    return res.status(result.status).json(result.success
-      ? { user: result.user, token: result.token }
-      : { errors: result.errors });
-  } catch (error) {
-    return next(error);
-  }
-});
-
-router.post('/login', async (req, res, next) => {
-  try {
-    const result = await loginUser(req.body);
-    return res.status(result.status).json(result.success
-      ? { user: result.user, token: result.token }
-      : { errors: result.errors });
-  } catch (error) {
-    return next(error);
-  }
-});
+router.post('/register', register);
+router.post('/login', login);
 
 module.exports = router;

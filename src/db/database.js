@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const initSqlJs = require('sql.js');
-const { dbPath } = require('../config/config');
+const { dbPath } = require('../config/env');
 
 let db = null;
 

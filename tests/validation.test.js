@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {
   validateReservationInput,
   validateRegisterInput
-} = require('../src/services/validation');
+} = require('../src/utils/validators');
 
 test('accepts a valid reservation', () => {
   const errors = validateReservationInput({

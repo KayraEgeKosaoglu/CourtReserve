@@ -1,5 +1,5 @@
 const { run, get, all } = require('../db/database');
-const { validateReservationInput } = require('./validation');
+const { validateReservationInput } = require('../utils/validators');
 
 function mapReservation(row) {
   return {
