@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CourtReserve</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="brand-panel">
+      <p class="eyebrow">Sports Field Reservation System</p>
+      <h1>CourtReserve</h1>
+      <p>Reserve football, basketball, tennis, and other sports fields with user-specific reservation management.</p>
+    </section>
+
+    <section id="authView" class="panel">
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">Login</button>
+        <button class="tab" data-auth-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>Email <input type="email" name="email" required></label>
+        <label>Password <input type="password" name="password" minlength="6" required></label>
+        <button type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <label>Name <input type="text" name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Password <input type="password" name="password" minlength="6" required></label>
+        <button type="submit">Create Account</button>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="hidden dashboard">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">My Reservations</p>
+          <h2 id="welcomeText">Welcome</h2>
+        </div>
+        <button id="logoutButton" class="secondary">Logout</button>
+      </div>
+
+      <form id="reservationForm" class="panel form grid-form">
+        <input type="hidden" name="id">
+        <label>Field Name <input type="text" name="fieldName" placeholder="Central Court" required></label>
+        <label>Sport Type <input type="text" name="sportType" placeholder="Football" required></label>
+        <label>Date <input type="date" name="reservationDate" required></label>
+        <label>Start Time <input type="time" name="startTime" required></label>
+        <label>End Time <input type="time" name="endTime" required></label>
+        <label>Player Count <input type="number" name="playerCount" min="1" max="40" required></label>
+        <label>Status
+          <select name="status">
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+        <label class="wide">Notes <textarea name="notes" rows="3" placeholder="Optional note"></textarea></label>
+        <div class="form-actions wide">
+          <button type="submit" id="saveButton">Save Reservation</button>
+          <button type="button" id="cancelEditButton" class="secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+
+      <div class="list-toolbar">
+        <input id="searchInput" type="search" placeholder="Search field, sport, date, or status">
+      </div>
+
+      <div id="reservationList" class="reservation-list"></div>
+    </section>
+
+    <div id="message" class="message hidden"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
