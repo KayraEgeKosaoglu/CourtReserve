@@ -25,7 +25,7 @@ Sports Field Reservation System
 - SQLite with sql.js
 - JWT
 - Swagger UI
-- Jest
+- Node.js test runner
 
 ## Installation
 
@@ -40,8 +40,6 @@ Then start the project:
 ```bash
 npm start
 ```
-
-If this command does not start the server on Windows, run `START_PROJECT.bat`.
 
 The application runs on:
 
@@ -95,7 +93,7 @@ DELETE /api/reservations/:id
 public/        Frontend files
 src/           Backend source code
 tests/         Unit tests
-swagger.yaml   API documentation
+server.js      Server entry point
 package.json   Project dependencies and scripts
 ```
 
